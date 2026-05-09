@@ -1,0 +1,94 @@
+.position-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.position-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.position-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #c8c8c8;
+  color: #212529;
+  text-decoration: none;
+}
+
+.position-back-link:focus-visible {
+  outline: 3px solid #5a9cf4;
+  outline-offset: 2px;
+}
+
+.position-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.position-column {
+  min-height: 360px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #f4f4f4;
+  border: 1px solid #e5e5e5;
+}
+
+.position-column-title {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.position-candidate-card {
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+.position-candidate-name {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.position-score {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.position-score-value {
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.position-score-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.position-score-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #4dff7a, #0c9f2e);
+  border: 1px solid #0a8c27;
+}
+
+@media (max-width: 767px) {
+  .position-title {
+    font-size: 1.5rem;
+  }
+
+  .position-board {
+    grid-template-columns: 1fr;
+  }
+}

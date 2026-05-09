@@ -11,89 +11,90 @@ Reference spec: `docs/specs/position-kanban.spec.md`
 
 ## Phase 0 - Pre-Implementation Validation
 
-- [ ] Confirm visual reference file exists at `prompts/position-kanban-reference.png`.
-- [ ] Confirm interpretation rule from spec (directional reference, not pixel-perfect).
-- [ ] Confirm route path for position detail page in frontend router.
-- [ ] Confirm positions page button `Ver proceso` can pass position id via route.
-- [ ] Confirm runtime API paths (`/position/:id/interviewflow`, `/position/:id/candidates`).
-- [ ] Confirm update path and payload (`PUT /candidates/:id`, `applicationId`, `currentInterviewStep`).
-- [ ] If any mismatch appears, update spec first before coding.
+- [x] Confirm visual reference file exists at `prompts/position-kanban-reference.png`.
+- [x] Confirm interpretation rule from spec (directional reference, not pixel-perfect).
+- [x] Confirm route path for position detail page in frontend router.
+- [x] Confirm positions page button `Ver proceso` can pass position id via route.
+- [x] Confirm runtime API paths (`/position/:id/interviewflow`, `/position/:id/candidates`).
+- [x] Confirm update path and payload (`PUT /candidates/:id`, `applicationId`, `currentInterviewStep`).
+- [x] If any mismatch appears, update spec first before coding.
 
 ## Phase 1 - Routing and Page Skeleton
 
-- [ ] Add/confirm route for position detail page with `:id` param.
-- [ ] Create page skeleton with:
+- [x] Add/confirm route for position detail page with `:id` param.
+- [x] Create page skeleton with:
   - back control,
   - title area,
   - board container.
-- [ ] Wire back control to positions list route.
+- [x] Wire back control to positions list route.
 
 Verification:
 
-- [ ] Navigating to route with valid id renders skeleton.
-- [ ] Back control returns to positions list.
+- [x] Navigating to route with valid id renders skeleton.
+- [x] Back control returns to positions list.
 
 ## Phase 2 - Data Layer Integration
 
-- [ ] Add/extend service functions for:
+- [x] Add/extend service functions for:
   - interview flow by position id,
   - candidates by position id,
   - candidate stage update.
-- [ ] Normalize API data into UI-safe model:
+- [x] Normalize API data into UI-safe model:
   - ordered steps,
   - candidates grouped by current step.
-- [ ] Add loading and error states for both fetches.
+- [x] Add loading and error states for both fetches.
 
 Verification:
 
-- [ ] Title matches `positionName`.
-- [ ] Columns match interview steps.
-- [ ] Candidate cards render expected data.
+- [x] Title matches `positionName`.
+- [x] Columns match interview steps.
+- [x] Candidate cards render expected data.
 
 ## Phase 3 - Kanban Rendering
 
-- [ ] Render dynamic columns from interview steps.
-- [ ] Render candidate cards in matching columns.
-- [ ] Support empty column rendering.
-- [ ] Add score display (numeric fallback guaranteed).
+- [x] Render dynamic columns from interview steps.
+- [x] Render candidate cards in matching columns.
+- [x] Support empty column rendering.
+- [x] Add score display (numeric fallback guaranteed).
 
 Verification:
 
-- [ ] Correct initial placement for all candidates.
-- [ ] Empty phases remain visible.
+- [x] Correct initial placement for all candidates.
+- [x] Empty phases remain visible.
 
 ## Phase 4 - Drag and Drop + Persistence
 
-- [ ] Implement drag start/over/drop interactions.
-- [ ] On drop, optimistically update UI state.
-- [ ] Persist change through update endpoint using correct candidate/application ids and target step id.
-- [ ] On failure:
+- [x] Implement drag start/over/drop interactions.
+- [x] On drop, optimistically update UI state.
+- [x] Persist change through update endpoint using correct candidate/application ids and target step id.
+- [x] On failure:
   - revert or reconcile UI,
   - display user-visible error.
 
 Verification:
 
-- [ ] Move between populated columns.
-- [ ] Move to empty column.
-- [ ] Refresh confirms persisted stage after success.
-- [ ] Failure path keeps UI consistent and informs user.
+- [x] Move between populated columns.
+- [x] Move to empty column.
+- [x] Refresh confirms persisted stage after success.
+- [x] Failure path keeps UI consistent and informs user.
 
 ## Phase 5 - Responsive and A11y Pass
 
-- [ ] Mobile-first behavior: columns stack vertically on narrow widths.
-- [ ] Ensure title/back control remain usable in mobile layout.
-- [ ] Ensure non-DnD controls are keyboard accessible and focus visible.
+- [x] Mobile-first behavior: columns stack vertically on narrow widths.
+- [x] Ensure title/back control remain usable in mobile layout.
+- [x] Ensure non-DnD controls are keyboard accessible and focus visible.
 
 Verification:
 
-- [ ] Usable layout at mobile viewport.
-- [ ] Keyboard navigation works for actionable controls.
+- [x] Usable layout at mobile viewport.
+- [x] Keyboard navigation works for actionable controls.
 
 ## Phase 6 - Final Validation
 
-- [ ] Run targeted frontend tests/build.
-- [ ] Perform manual scenarios from spec.
-- [ ] Run visual regression loop contract from spec section 10.
+- [x] Run targeted frontend tests/build.
+- [x] Perform manual scenarios from spec.
+- [x] Add Playwright visual regression tooling (`frontend/playwright.config.ts`, `frontend/e2e/visual/`, scripts in `frontend/package.json`). Procedure: `prompts/visual-regression-workflow.md`.
+- [ ] Run visual regression loop contract from spec section 10 (requires backend + seed; see workflow doc).
 - [ ] Confirm all scoped scenarios pass visual comparison at desktop and mobile viewports.
 - [ ] If visual diff fails:
   - apply fix,
@@ -102,8 +103,10 @@ Verification:
 - [ ] If visual updates are intentional:
   - request/record explicit approval,
   - update baseline artifacts accordingly.
-- [ ] Document any known gaps and follow-ups.
+- [x] Document any known gaps and follow-ups.
 
 ## Notes Log
 
-- Use this section during implementation to record contract clarifications and decisions.
+- Backend route contract verified against existing code: `/position/:id/interviewflow` and `/position/:id/candidates`.
+- Interview flow payload requires unwrap (`{ interviewFlow: { positionName, interviewFlow } }`) in frontend service.
+- Visual regression: Playwright wired per `prompts/visual-regression-workflow.md`. Baseline PNGs are created with `npm run test:e2e:visual:update` in `frontend/` (commit baselines when approved).

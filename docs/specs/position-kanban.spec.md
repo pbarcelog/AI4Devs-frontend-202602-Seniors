@@ -146,3 +146,7 @@ This feature uses an iterative visual loop with Playwright-style screenshots and
 ### Baseline update policy
 
 - Update baseline only when visual changes are intentional and explicitly approved.
+
+### Operational procedure
+
+- Step-by-step commands and env vars: `prompts/visual-regression-workflow.md`.

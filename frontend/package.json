@@ -22,11 +22,17 @@
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4"
   },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "jest --config jest.config.js",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "test:e2e": "playwright test",
+    "test:e2e:visual": "playwright test e2e/visual",
+    "test:e2e:visual:update": "playwright test e2e/visual --update-snapshots"
   },
   "eslintConfig": {
     "extends": [
