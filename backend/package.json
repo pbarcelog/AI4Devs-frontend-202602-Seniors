@@ -8,6 +8,8 @@
         "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
         "build": "tsc",
         "test": "jest",
+        "lint:biome": "biome check src prisma --formatter-enabled=false",
+        "format:biome": "biome format src prisma --write",
         "prisma:init": "npx prisma init",
         "prisma:generate": "npx prisma generate",
         "start:prod": "npm run build && npm start"

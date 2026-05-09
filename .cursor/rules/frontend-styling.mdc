@@ -1,0 +1,23 @@
+---
+description: Responsive frontend styling rules (mobile-first, media, container queries)
+globs:
+  - "frontend/src/**/*.{css,scss,sass,js,jsx,ts,tsx}"
+alwaysApply: true
+---
+
+- Use mobile-first styling for new UI work:
+  - Start with small-screen defaults.
+  - Scale up with `@media (min-width: ...)`.
+- Use media queries for page/layout-level adaptations and global breakpoints.
+- Use container queries for reusable component internals when behavior depends on parent container width:
+  - enable container context with `container-type`,
+  - apply `@container` rules for component-local adaptations.
+- Apply progressively:
+  - prioritize new/changed components,
+  - avoid large rewrite-only responsive refactors without a clear UX goal.
+- Keep UX and implementation simple (KISS):
+  - avoid decorative animations that do not support task completion,
+  - avoid splitting UI into extra components when it reduces readability,
+  - keep state local unless multiple distant components must share it.
+- Keep stack compatibility:
+  - this repo is CRA + Bootstrap; do not assume Tailwind-specific container query syntax.

@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "biome:check": "biome check . --formatter-enabled=false",
+    "biome:format": "biome format . --write"
+  },
   "dependencies": {
     "dotenv": "^16.4.5"
   },
@@ -6,5 +10,6 @@
     "schema": "backend/prisma/schema.prisma"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4"
   }
 }

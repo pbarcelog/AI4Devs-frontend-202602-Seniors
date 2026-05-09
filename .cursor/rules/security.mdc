@@ -1,0 +1,31 @@
+---
+description: Web security baseline for HTTPS, headers, CSP, and SRI
+globs:
+  - "frontend/src/**/*.{js,jsx,ts,tsx}"
+  - "backend/src/**/*.{js,ts}"
+alwaysApply: true
+---
+
+- Require HTTPS in non-local environments; avoid introducing insecure http-only assumptions.
+- Maintain security header baseline in deployment/backend configuration:
+  - `Content-Security-Policy`
+  - `Strict-Transport-Security`
+  - `X-Frame-Options`
+  - `Referrer-Policy`
+- Keep CSP restrictive by default; document any source allowlist broadening.
+- When adding externally hosted CDN scripts/styles, require Subresource Integrity (SRI); otherwise prefer bundled dependencies.
+- Validation boundary:
+  - Keep client-side validation for UX, and enforce authoritative validation on backend inputs.
+  - For shared frontend/backend payload contracts, prefer shared schema definitions to reduce drift.
+- Frontend secrets rule:
+  - Never introduce secrets into frontend code or bundle-exposed env vars.
+  - In this CRA repo, `REACT_APP_*` values are public by definition.
+- OWASP-oriented checks for touched features:
+  - Review XSS exposure and avoid unsafe HTML rendering.
+  - Consider CSRF protections for authenticated state-changing endpoints.
+  - Preserve clickjacking protections through headers.
+  - Treat obfuscation/minification as non-security measures.
+- Dependency hygiene:
+  - Recommend periodic `npm audit` runs and automated dependency update tooling where available.
+- Treat security header/CSP changes as security-sensitive and document rationale in PR notes.
+- Recommend periodic checks on deployed URLs with securityheaders.com and Mozilla Observatory.

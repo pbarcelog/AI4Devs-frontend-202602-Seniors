@@ -1,0 +1,35 @@
+---
+description: Frontend performance guardrails for lazy loading and LCP
+globs:
+  - "frontend/src/**/*.{js,jsx,ts,tsx}"
+alwaysApply: true
+---
+
+- Apply lazy loading selectively:
+  - Use `React.lazy` + `Suspense` for heavy, non-critical routes/components.
+  - Avoid lazy loading for above-the-fold UI needed at first paint.
+- For images:
+  - Assume assets are supplied by the project/team; do not add third-party remote image sources unless requested.
+  - For new heavy assets, prefer `.webp`/`.avif` where practical.
+  - Use `<picture>`/`srcset`/`sizes` for responsive hero/banner images.
+  - Use `loading="lazy"` for below-the-fold images.
+  - For probable LCP image:
+    - do not lazy load,
+    - use `fetchpriority="high"`,
+    - add preload when justified.
+- Keep CRA compatibility:
+  - Do not use `next/dynamic` in this repository.
+- Require evidence:
+  - For meaningful performance changes, validate with Lighthouse/Web Vitals or bundle-size impact.
+- Core Web Vitals targets for user-facing flows (p75 goals):
+  - LCP < 2.5s
+  - INP < 200ms
+  - CLS < 0.1
+- Apply policy gradually:
+  - Treat CWV first as reporting guidance, then enforce stricter gates when baseline is known.
+- CDN/deployment scope:
+  - Treat edge/CDN delivery as deployment configuration, not a reason to add external runtime CDN dependencies by default.
+- Measurement workflow:
+  - Run local Lighthouse for meaningful frontend changes.
+  - Validate deployed preview/production pages with PageSpeed Insights when URLs are available.
+  - Escalate to WebPageTest/GTmetrix only for deeper diagnosis.

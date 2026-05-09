@@ -1,6 +1,15 @@
 import { Request, Response } from 'express';
 import { addCandidate, findCandidateById, updateCandidateStage } from '../../application/services/candidateService';
 
+/**
+ * Handles candidate creation requests.
+ *
+ * Why: this controller keeps HTTP concerns (status codes and payload shape)
+ * separate from candidate creation business logic in the service layer.
+ *
+ * @param req Express request containing candidate payload.
+ * @param res Express response with creation result or validation errors.
+ */
 export const addCandidateController = async (req: Request, res: Response) => {
     try {
         const candidateData = req.body;
@@ -15,6 +24,15 @@ export const addCandidateController = async (req: Request, res: Response) => {
     }
 };
 
+/**
+ * Handles candidate lookup by identifier.
+ *
+ * Why: normalizing id parsing and not-found responses at controller level keeps
+ * API behavior predictable while delegating retrieval details to the service.
+ *
+ * @param req Express request with candidate id in params.
+ * @param res Express response with candidate data or error response.
+ */
 export const getCandidateById = async (req: Request, res: Response) => {
     try {
         const id = parseInt(req.params.id);
@@ -31,6 +49,15 @@ export const getCandidateById = async (req: Request, res: Response) => {
     }
 };
 
+/**
+ * Handles interview stage updates for a candidate application.
+ *
+ * Why: stage updates require strict request validation before reaching service
+ * logic to prevent invalid interview flow transitions from malformed payloads.
+ *
+ * @param req Express request with candidate id and stage update payload.
+ * @param res Express response with updated application stage or errors.
+ */
 export const updateCandidateStageController = async (req: Request, res: Response) => {
     try {
         const id = parseInt(req.params.id);

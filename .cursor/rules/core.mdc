@@ -1,0 +1,26 @@
+---
+description: Core engineering and architecture rules for this repository
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+- Follow `AGENTS.md` for repo-specific architecture, datamodel, and runbook.
+- Preserve backend layering:
+  - `routes` -> `presentation/controllers` -> `application/services` -> `domain/models`.
+- For business changes that involve hiring flow data, validate Prisma relations in `backend/prisma/schema.prisma`.
+- Keep changes small and cohesive; avoid broad refactors unless requested.
+- Apply DRY pragmatically:
+  - Deduplicate repeated business logic.
+  - Avoid premature abstractions for unstable code.
+- Apply SOLID where it improves maintainability and testability:
+  - Single responsibility by module.
+  - Clear boundaries and dependency direction.
+- Apply KISS:
+  - prefer the simplest implementation that satisfies requirements,
+  - avoid adding architectural or UI complexity without measurable benefit.
+- Maintain stack consistency:
+  - default to existing frameworks, libraries, and patterns in this repository,
+  - do not introduce new major platforms/component ecosystems without explicit written justification (problem, alternatives, impact).
+- Do not introduce breaking API contract changes without explicit request.
+- Never commit secrets or credentials.

@@ -5,6 +5,16 @@ import { WorkExperience } from '../../domain/models/WorkExperience';
 import { Resume } from '../../domain/models/Resume';
 import { Application } from '../../domain/models/Application';
 
+/**
+ * Creates a candidate and persists its aggregate data in one service boundary.
+ *
+ * Why: keeping candidate, education, work experience, and resume persistence
+ * together avoids partial creation logic being duplicated across controllers.
+ *
+ * @param candidateData Candidate payload from the API layer.
+ * @returns The saved candidate root entity.
+ * @throws Error When payload validation fails or persistence fails.
+ */
 export const addCandidate = async (candidateData: any) => {
     try {
         validateCandidateData(candidateData); // Validar los datos del candidato
@@ -55,6 +65,16 @@ export const addCandidate = async (candidateData: any) => {
     }
 };
 
+/**
+ * Retrieves one candidate by id using the domain model access path.
+ *
+ * Why: exposing a dedicated read service keeps lookup behavior consistent
+ * across controllers and avoids leaking persistence access details.
+ *
+ * @param id Candidate identifier.
+ * @returns The candidate when found, otherwise null.
+ * @throws Error When retrieval fails unexpectedly.
+ */
 export const findCandidateById = async (id: number): Promise<Candidate | null> => {
     try {
         const candidate = await Candidate.findOne(id); // Cambio aquí: pasar directamente el id
@@ -65,6 +85,18 @@ export const findCandidateById = async (id: number): Promise<Candidate | null> =
     }
 };
 
+/**
+ * Updates the current interview step for a single candidate application.
+ *
+ * Why: stage transitions are business-critical and must be centralized so
+ * interview progression rules are applied consistently for all entry points.
+ *
+ * @param id Candidate identifier.
+ * @param applicationIdNumber Application identifier.
+ * @param currentInterviewStep New interview step id.
+ * @returns The updated application entity.
+ * @throws Error When the application does not exist or update fails.
+ */
 export const updateCandidateStage = async (id: number, applicationIdNumber: number, currentInterviewStep: number) => {
     try {
         const application = await Application.findOneByPositionCandidateId(applicationIdNumber, id);

@@ -3,12 +3,31 @@ import { Position } from '../../domain/models/Position';
 
 const prisma = new PrismaClient();
 
+/**
+ * Calculates candidate average interview score from interview records.
+ *
+ * Why: score aggregation is isolated here so all position candidate views use
+ * the same scoring behavior and avoid drift across response mappers.
+ *
+ * @param interviews Interview records with optional score values.
+ * @returns Average score, or 0 when no interviews exist.
+ */
 const calculateAverageScore = (interviews: any[]) => {
     if (interviews.length === 0) return 0;
     const totalScore = interviews.reduce((acc, interview) => acc + (interview.score || 0), 0);
     return totalScore / interviews.length;
 };
 
+/**
+ * Retrieves candidates assigned to a position and maps a recruiter-focused view.
+ *
+ * Why: the UI needs candidate name, current step, and aggregate score in one
+ * response to avoid multiple round-trips and duplicate mapping logic.
+ *
+ * @param positionId Position identifier.
+ * @returns Candidate summaries for the position.
+ * @throws Error When the query fails.
+ */
 export const getCandidatesByPositionService = async (positionId: number) => {
     try {
         const applications = await prisma.application.findMany({
@@ -33,6 +52,16 @@ export const getCandidatesByPositionService = async (positionId: number) => {
     }
 };
 
+/**
+ * Retrieves the interview flow configured for a position.
+ *
+ * Why: position progression depends on interview flow ordering, so returning
+ * the flow with ordered steps keeps the process definition explicit for clients.
+ *
+ * @param positionId Position identifier.
+ * @returns Position interview flow details including steps.
+ * @throws Error When the position is not found.
+ */
 export const getInterviewFlowByPositionService = async (positionId: number) => {
     const positionWithInterviewFlow = await prisma.position.findUnique({
         where: { id: positionId },

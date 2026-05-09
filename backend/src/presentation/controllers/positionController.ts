@@ -1,6 +1,15 @@
 import { Request, Response } from 'express';
 import { getCandidatesByPositionService, getInterviewFlowByPositionService } from '../../application/services/positionService';
 
+/**
+ * Handles retrieval of candidates associated with a position.
+ *
+ * Why: this endpoint provides a recruiter-ready projection while keeping
+ * HTTP error translation separate from query logic in the service layer.
+ *
+ * @param req Express request with position id param.
+ * @param res Express response with candidate list or error payload.
+ */
 export const getCandidatesByPosition = async (req: Request, res: Response) => {
     try {
         const positionId = parseInt(req.params.id);
@@ -15,6 +24,15 @@ export const getCandidatesByPosition = async (req: Request, res: Response) => {
     }
 };
 
+/**
+ * Handles retrieval of a position interview flow definition.
+ *
+ * Why: clients depend on this flow to render and drive hiring stages
+ * consistently, so controller response shape is kept stable here.
+ *
+ * @param req Express request with position id param.
+ * @param res Express response with interview flow payload or errors.
+ */
 export const getInterviewFlowByPosition = async (req: Request, res: Response) => {
     try {
         const positionId = parseInt(req.params.id);

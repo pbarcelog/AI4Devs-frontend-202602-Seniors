@@ -1,0 +1,20 @@
+---
+description: Frontend accessibility baseline and guardrails
+globs:
+  - "frontend/src/**/*.{js,jsx,ts,tsx,css,scss,sass}"
+alwaysApply: true
+---
+
+- Treat WCAG 2.2 AA as the minimum accessibility target for user-facing changes.
+- Prefer semantic HTML over ARIA; add ARIA only when no native semantic element can express the behavior.
+- Ensure keyboard accessibility:
+  - all interactive controls reachable and operable by keyboard,
+  - visible focus indication must be preserved.
+- Ensure forms and media accessibility:
+  - controls must have labels,
+  - images must have appropriate `alt` text (`alt=""` only for decorative images).
+- Use landmark structure where appropriate (`header`, `nav`, `main`, `aside`, `footer`) to improve navigation.
+- Maintain readable contrast for normal text (target at least 4.5:1).
+- For meaningful frontend changes, require a11y verification:
+  - automated checks (axe/eslint jsx-a11y/Lighthouse),
+  - manual keyboard and screen-reader sanity pass.
